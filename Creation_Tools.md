@@ -25,8 +25,9 @@ Object: `Report 73106675 "HCRL CreateRapidStartPackages"`
 
 Purpose:
 - Creates one RapidStart package and adds selected tables automatically.
-- Optionally filters tables that contain records.
+- Optionally restricts selection to tables that currently contain records.
 - Supports field validation and trigger behavior settings per table.
+- Supports excluding selected field numbers from package content.
 
 Where to run:
 - Business Central search: `Create RapidStart Config. Packages`
@@ -43,12 +44,13 @@ Grants execute permission for:
 
 1. Open **Create RapidStart Config. Packages**.
 2. Set **Start No. Config. Package** (required).
-3. Set optional switches based on your migration/import strategy.
-4. Filter table range using **Object ID** filter.
+3. Set optional switches based on your migration or import strategy.
+4. Filter tables using the **Object ID** request filter.
 5. Run the report.
 
-If no tables match your filter, the app returns an error.
-If the start number is empty, the app returns an error.
+Validation and runtime checks:
+- If **Start No. Config. Package** is empty, the report errors: `You must specify a start number.`
+- If the current filter selects no tables, the report errors: `The filter %1 contains no tables.`
 
 ## Option Reference
 
@@ -65,7 +67,19 @@ If the start number is empty, the app returns an error.
 
 - System tables (`Object ID >= 2000000000`) are skipped.
 - Read permission is checked before table inclusion.
+- If **Only Tabs with Records** is enabled, empty tables are skipped.
+- One package is created per run (using the provided start number).
 - This tool is intended for administrators and implementation scenarios.
+
+## Permissions
+
+Object: `PermissionSet 73106675 "HCRL Creation Tools"`
+
+Grants:
+- Execute permission for `Report "HCRL CreateRapidStartPackages"`
+
+Additional practical requirement:
+- Users also need permission to read each candidate table they want to include.
 
 ## Support
 
